@@ -1,0 +1,33 @@
+name: rai-venv
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - numpy=1.21.1
+  - pandas=1.4.3
+  - matplotlib=3.3.4
+  - pillow=8.4.0
+  - opencv=4.6.0
+  - tqdm=4.67.1
+  - pip
+  - pip:
+    - -f https://download.pytorch.org/whl/cu113/torch_stable.html
+    - torch==1.10.1
+    - torchvision==0.11.2
+    - gdown==4.5.1
+    - opencv_python==4.5.3.56
+
+# Notes:
+# - This environment file pins the conda binary packages (from conda-forge) so
+#   heavy packages like numpy / pandas / opencv are installed as prebuilt
+#   wheels. The `pip` section installs PyTorch and any pip-only packages and
+#   uses the PyTorch wheel index for the cu113 build as in your
+#   `requirements.txt`.
+# - If you need a CPU-only PyTorch, replace the two pip lines for torch and
+#   torchvision with the CPU wheels or remove the -f line and install
+#   `torch==1.10.1+cpu` (or a matching compatible version) after creating the
+#   environment.
+# Usage:
+#   conda env create -f environment.yml
+#   conda activate rai-venv

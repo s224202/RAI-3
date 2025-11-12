@@ -9,6 +9,7 @@ import pandas as pd
 from tqdm import tqdm
 import cv2
 from PIL import Image
+import kagglehub
 
 CUB200_URL = 'https://drive.google.com/uc?id=1hbzc_P1FuxMkcabkgn9ZKinBwW683j45'  # Data taken from https://www.vision.caltech.edu/datasets/cub_200_2011/
 CELEB_A_HQ_URL = 'https://drive.google.com/uc?id=1badu11NqxGf6qM3PTTooQDJvQbejgbTv'  # Data taken from http://mmlab.ie.cuhk.edu.hk/projects/CelebA/CelebAMask_HQ.html
@@ -22,7 +23,7 @@ def download_dataset(url: str, filename: str):
     out_path = os.path.join(DATASETS_FOLDER, os.path.splitext(filename)[0], filename)
     if not os.path.exists(out_path):
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        gdown.download(url, out_path)
+    #kagglehub.dataset_download("wenewone/cub2002011") # Something that actually works - Adam
     return out_path
 
 

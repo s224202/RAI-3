@@ -61,6 +61,9 @@ To train a new model on a dataset, run:
 ```shell
 python train.py --dataset [data_path] --exp_name [experiment_name]
 ```
+```
+python3 train.py --dataset datasets/cub200 --exp_name short_run --epochs 100 --push_interval 25
+```
 Additional options can be specified (run the script with `--help` to see the available ones).
 
 After training, the learned prototypes can be further pruned:
@@ -76,6 +79,8 @@ python evaluate.py --model [model_path] {global|local|alignment} --dataset [data
 - `global`: retrieve for each prototype the most activated patches in the whole dataset.
 - `local`: evaluate the model on a subset of samples and generate visualizations for the activated prototypes for each class.
 - `alignment`: generate plots for the alignment matrix of each class.
-
+```
+python3 evaluate.py --model saved_models/resnet34/short_run/checkpoints/000nopush0.62.pth global --dataset datasets/cub200
+```
 ## Acknowledgments
 This implementation is based on the original [ProtoPNet](https://github.com/cfchen-duke/ProtoPNet) repository.

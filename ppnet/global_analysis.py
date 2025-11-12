@@ -4,6 +4,9 @@ from argparse import Namespace
 import numpy as np
 import cv2
 from tqdm import tqdm
+import matplotlib
+# Use a non-interactive backend to avoid Qt (X11) platform plugin issues on headless systems
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import torch
 import torch.utils.data
@@ -91,6 +94,7 @@ def run_analysis(args: Namespace):
     # save prototypes in original images
     load_img_dir = os.path.join(os.path.dirname(args.model), '..', 'img')
     assert os.path.exists(load_img_dir), f'Folder "{load_img_dir}" does not exist'
+    start_epoch_number = 25 # this is bad but their code doesnt work - Adam
     prototype_info = np.load(os.path.join(load_img_dir, f'epoch-{start_epoch_number}', 'bb.npy'))
 
     for j in tqdm(range(ppnet.num_prototypes), desc='Saving learned prototypes'):

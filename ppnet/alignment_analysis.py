@@ -114,6 +114,7 @@ def run_analysis(args: Namespace):
     # Load prototypes info
     load_img_dir = os.path.join(os.path.dirname(args.model), '..', 'img')
     assert os.path.exists(load_img_dir), f'Folder "{load_img_dir}" does not exist'
+    start_epoch_number = 25 # this is bad but their code doesnt work - Adam
     prototype_info = np.load(os.path.join(load_img_dir, f'epoch-{start_epoch_number}', 'bb.npy'))
 
     # Compute prototypes activations for the class images
