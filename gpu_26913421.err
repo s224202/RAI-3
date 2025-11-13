@@ -1,0 +1,32 @@
+ERROR: Unable to locate a modulefile for 'python'
+Loaded module: sqlite3/3.50.1
+Switching from python3/3.9 to python3/3.9
+  ERROR: Unable to locate a modulefile for 'python3/3.9'
+Loaded module: cuda/11.6
+Traceback (most recent call last):
+  File "/zhome/df/f/136925/rai/train_basemodel.py", line 71, in <module>
+    for images, labels in test_loader:
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 734, in __next__
+    data = self._next_data()
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1516, in _next_data
+    return self._process_data(data, worker_id)
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1551, in _process_data
+    data.reraise()
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torch/_utils.py", line 769, in reraise
+    raise exception
+FileNotFoundError: Caught FileNotFoundError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torch/utils/data/_utils/worker.py", line 349, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 52, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torchvision/datasets/folder.py", line 245, in __getitem__
+    sample = self.loader(path)
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torchvision/datasets/folder.py", line 284, in default_loader
+    return pil_loader(path)
+  File "/zhome/df/f/136925/.local/lib/python3.9/site-packages/torchvision/datasets/folder.py", line 262, in pil_loader
+    with open(path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'datasets/cub200/test/001.Black_footed_Albatross/10.jpg'
+
